@@ -390,7 +390,7 @@ public struct SharedSessionContext : Swift::Sendable {
   @_Concurrency::MainActor @preconcurrency public var width: CoreFoundation::CGFloat?
   @_Concurrency::MainActor @preconcurrency public var height: CoreFoundation::CGFloat?
   @_Concurrency::MainActor @preconcurrency public var alignment: SwiftUICore::Alignment
-  @_Concurrency::MainActor @preconcurrency public init(logoSource: Swift::String?, contentDescription: Swift::String? = "Brand logo", width: CoreFoundation::CGFloat? = 120, height: CoreFoundation::CGFloat? = 40, alignment: SwiftUICore::Alignment = .center)
+  @_Concurrency::MainActor @preconcurrency public init(logoSource: Swift::String?, contentDescription: Swift::String? = "Brand logo", width: CoreFoundation::CGFloat? = 110, height: CoreFoundation::CGFloat? = 40, alignment: SwiftUICore::Alignment = .center)
   @_Concurrency::MainActor @preconcurrency public var body: some SwiftUICore::View {
     get
   }
