@@ -1,7 +1,7 @@
 // swift-interface-format-version: 1.0
-// swift-compiler-version: Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+// swift-compiler-version: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
 // swift-module-flags: -target arm64-apple-ios15.0 -enable-objc-interop -enable-library-evolution -language-mode 6 -O -enable-experimental-feature DebugDescriptionMacro -module-name approval_ios -package-name approval_ios
-// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
 @preconcurrency import AVFoundation
 import Combine
 import CoreImage
@@ -16,6 +16,7 @@ import Foundation/*.URL*/
 import Swift
 import SwiftUI
 import UIKit
+import UniformTypeIdentifiers
 @preconcurrency import Vision
 import _Concurrency
 import _StringProcessing
@@ -136,11 +137,24 @@ public struct ApiConstants {
   public static let verifyIdentityData: Swift::String
   public static let livenessHealth: Swift::String
   public static let livenessVerifyChallenge: Swift::String
+  public static let creditReport: Swift::String
+  public static let incomeSubmitBorrower: Swift::String
+  public static let incomePdfUpload: Swift::String
+  public static let bankListUrl: Swift::String
+  public static let recovaProducts: Swift::String
+  public static let recovaCreateMandate: Swift::String
+  public static let recovaGetMandate: Swift::String
+  public static let recovaBankList: Swift::String
+  public static let recovaMicroDepositMandate: Swift::String
+  public static let bankNameEnquiry: Swift::String
+  public static let privacyPolicy: Swift::String
+  public static let termsAndConditions: Swift::String
   public static let updateWidgetSession: Swift::String
   public static let getSession: Swift::String
   public static let connectTimeoutSeconds: Swift::Double
   public static let readTimeoutSeconds: Swift::Double
   public static let writeTimeoutSeconds: Swift::Double
+  public static let longRequestTimeoutSeconds: Swift::Double
   public static func getBaseUrl(for environment: approval_ios::ApprovalEnv) -> Swift::String
 }
 public enum NetworkQuality {
@@ -185,7 +199,7 @@ public enum NetworkError : Foundation::LocalizedError, Swift::Sendable {
   }
 }
 final public class URLSessionClient : Swift::Sendable {
-  public init(environment: approval_ios::ApprovalEnv = .production)
+  public init(environment: approval_ios::ApprovalEnv = .production, resourceTimeoutSeconds: Foundation::TimeInterval = ApiConstants.readTimeoutSeconds)
   final public func request<T, B>(endpoint: Swift::String, method: Swift::String = "POST", body: B? = nil, headers: [Swift::String : Swift::String] = [:]) async throws -> T where T : Swift::Decodable, B : Swift::Encodable
   @objc deinit
 }
@@ -289,7 +303,8 @@ public struct AppConfig : Swift::Codable, Swift::Sendable {
   public let logo: Swift::String?
   public let services: [Swift::String]?
   public let status: Swift::String?
-  public init(id: Swift::String, businessId: Swift::String? = nil, appId: approval_ios::AppInfo? = nil, name: Swift::String? = nil, type: Swift::String? = nil, color: Swift::String? = nil, multipleApproval: Swift::Bool? = nil, identitySDK: Swift::Bool? = nil, creditSDK: Swift::Bool? = nil, incomeSDK: Swift::Bool? = nil, recovaSDK: Swift::Bool? = nil, order: [Swift::String] = [], displayName: Swift::String? = nil, supportEmail: Swift::String? = nil, environment: Swift::String? = nil, livenessSDK: Swift::Bool? = nil, logo: Swift::String? = nil, services: [Swift::String]? = nil, status: Swift::String? = nil)
+  public let incomeForm: Swift::String?
+  public init(id: Swift::String, businessId: Swift::String? = nil, appId: approval_ios::AppInfo? = nil, name: Swift::String? = nil, type: Swift::String? = nil, color: Swift::String? = nil, multipleApproval: Swift::Bool? = nil, identitySDK: Swift::Bool? = nil, creditSDK: Swift::Bool? = nil, incomeSDK: Swift::Bool? = nil, recovaSDK: Swift::Bool? = nil, order: [Swift::String] = [], displayName: Swift::String? = nil, supportEmail: Swift::String? = nil, environment: Swift::String? = nil, livenessSDK: Swift::Bool? = nil, logo: Swift::String? = nil, services: [Swift::String]? = nil, status: Swift::String? = nil, incomeForm: Swift::String? = nil)
   public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
 }
@@ -317,6 +332,10 @@ public struct SharedSessionContext : Swift::Sendable {
   public var selectedIdType: Swift::String?
   public var bvnDetails: approval_ios::BvnDetails?
   public var ninDetails: approval_ios::NinDetails?
+  public var incomeForm: Swift::String
+  public var isLongIncomeForm: Swift::Bool {
+    get
+  }
   public var identityImage: Swift::String? {
     get
   }
@@ -558,10 +577,12 @@ extension SwiftUICore::Font {
   public static let approvalLabelMedium: SwiftUICore::Font
 }
 @_Concurrency::MainActor @preconcurrency public struct CreditFlowNavigator : SwiftUICore::View {
+  @_Concurrency::MainActor @preconcurrency public let config: approval_ios::ApprovalConfig
   @_Concurrency::MainActor @preconcurrency public let context: approval_ios::SharedSessionContext
   @_Concurrency::MainActor @preconcurrency public let onComplete: (approval_ios::SessionResult) -> Swift::Void
+  @_Concurrency::MainActor @preconcurrency public let onError: (Swift::String) -> Swift::Void
   @_Concurrency::MainActor @preconcurrency public let onCancel: () -> Swift::Void
-  @_Concurrency::MainActor @preconcurrency public init(context: approval_ios::SharedSessionContext, onComplete: @escaping (approval_ios::SessionResult) -> Swift::Void, onCancel: @escaping () -> Swift::Void)
+  @_Concurrency::MainActor @preconcurrency public init(config: approval_ios::ApprovalConfig, context: approval_ios::SharedSessionContext, onComplete: @escaping (approval_ios::SessionResult) -> Swift::Void, onError: @escaping (Swift::String) -> Swift::Void, onCancel: @escaping () -> Swift::Void)
   @_Concurrency::MainActor @preconcurrency public var body: some SwiftUICore::View {
     get
   }
@@ -699,6 +720,9 @@ public enum SessionService : Swift::String, Swift::Codable, Swift::Sendable {
   case bvn
   case nin
   case liveliness
+  case credit
+  case income
+  case recova
   public init?(rawValue: Swift::String)
   public typealias RawValue = Swift::String
   public var rawValue: Swift::String {
@@ -961,10 +985,12 @@ public struct AnyCodable : Swift::Codable, Swift::Sendable {
 }
 public typealias IdentitySessionContext = approval_ios::SharedSessionContext
 @_Concurrency::MainActor @preconcurrency public struct IncomeFlowNavigator : SwiftUICore::View {
+  @_Concurrency::MainActor @preconcurrency public let config: approval_ios::ApprovalConfig
   @_Concurrency::MainActor @preconcurrency public let context: approval_ios::SharedSessionContext
   @_Concurrency::MainActor @preconcurrency public let onComplete: (approval_ios::SessionResult) -> Swift::Void
+  @_Concurrency::MainActor @preconcurrency public let onError: (Swift::String) -> Swift::Void
   @_Concurrency::MainActor @preconcurrency public let onCancel: () -> Swift::Void
-  @_Concurrency::MainActor @preconcurrency public init(context: approval_ios::SharedSessionContext, onComplete: @escaping (approval_ios::SessionResult) -> Swift::Void, onCancel: @escaping () -> Swift::Void)
+  @_Concurrency::MainActor @preconcurrency public init(config: approval_ios::ApprovalConfig, context: approval_ios::SharedSessionContext, onComplete: @escaping (approval_ios::SessionResult) -> Swift::Void, onError: @escaping (Swift::String) -> Swift::Void, onCancel: @escaping () -> Swift::Void)
   @_Concurrency::MainActor @preconcurrency public var body: some SwiftUICore::View {
     get
   }
@@ -1033,10 +1059,12 @@ public typealias ApprovalLivelinessFlowNavigator = approval_ios::LivelinessFlowN
   public typealias Body = @_opaqueReturnTypeOf("$s12approval_ios17SelfieRetryScreenV4bodyQrvp", 0) __
 }
 @_Concurrency::MainActor @preconcurrency public struct RecovaFlowNavigator : SwiftUICore::View {
+  @_Concurrency::MainActor @preconcurrency public let config: approval_ios::ApprovalConfig
   @_Concurrency::MainActor @preconcurrency public let context: approval_ios::SharedSessionContext
   @_Concurrency::MainActor @preconcurrency public let onComplete: (approval_ios::SessionResult) -> Swift::Void
+  @_Concurrency::MainActor @preconcurrency public let onError: (Swift::String) -> Swift::Void
   @_Concurrency::MainActor @preconcurrency public let onCancel: () -> Swift::Void
-  @_Concurrency::MainActor @preconcurrency public init(context: approval_ios::SharedSessionContext, onComplete: @escaping (approval_ios::SessionResult) -> Swift::Void, onCancel: @escaping () -> Swift::Void)
+  @_Concurrency::MainActor @preconcurrency public init(config: approval_ios::ApprovalConfig, context: approval_ios::SharedSessionContext, onComplete: @escaping (approval_ios::SessionResult) -> Swift::Void, onError: @escaping (Swift::String) -> Swift::Void, onCancel: @escaping () -> Swift::Void)
   @_Concurrency::MainActor @preconcurrency public var body: some SwiftUICore::View {
     get
   }
