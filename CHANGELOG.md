@@ -1,6 +1,7 @@
-## Unreleased
+## 1.0.5
 
 * Added the **Income**, **Credit** and **Recova** modules. They run when switched on in your widget configuration on the dashboard.
+* Updated native Android dependency to `1.0.8`.
 * Updated the native iOS XCFramework with the new modules.
 * iOS: added Swift Package Manager support (`ios/approval_flutter/Package.swift`).
 
