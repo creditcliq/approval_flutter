@@ -1,3 +1,14 @@
+## Unreleased
+
+* Added the **Income**, **Credit** and **Recova** modules. They run when switched on in your widget configuration on the dashboard.
+* Updated the native iOS XCFramework with the new modules.
+* iOS: added Swift Package Manager support (`ios/approval_flutter/Package.swift`).
+
+## 1.0.4
+
+* Updated native Android dependency to `1.0.7` and the native iOS XCFramework.
+* Adjusted the default brand logo width on iOS and Android.
+
 ## 1.0.3
 
 * Updated production base URL to `https://api.creditchek.africa/v1/`.

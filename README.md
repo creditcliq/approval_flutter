@@ -1,6 +1,6 @@
 # CreditChek Approval Flutter Plugin
 
-Official Flutter plugin for **CreditChek Approval**, providing biometric identity verification and active face liveness directly within your Flutter applications.
+Official Flutter plugin for **CreditChek Approval**, providing identity verification (BVN / NIN), active face liveness, income checks from bank statements, credit history reports and Recova direct debit mandates directly within your Flutter applications.
 
 ---
 
@@ -18,6 +18,22 @@ Detailed, end-to-end guides for building native libraries, packaging artifacts (
   - Native CocoaPod specification (`approval_ios.podspec`) and `BundleFinder.swift` compatibility.
   - Universal `.xcframework` generation via `build_xcframework.sh` for distribution.
   - Camera permissions (`NSCameraUsageDescription`), UIHostingController presentation, and physical device testing.
+
+---
+
+## 🧩 Verification Modules
+
+The SDK can take your customer through any of these modules. You choose which ones run, and in what order, in your widget configuration on the [CreditChek Dashboard](https://app.creditchek.africa); no code change is needed.
+
+| Module | What the customer does |
+|---|---|
+| **Identity** | Verifies their **BVN** or **NIN**. |
+| **Liveness** | Completes an active face liveness check, matched against their BVN or NIN photo. |
+| **Income** | Agrees to share a bank statement, fills in their details and uploads a PDF statement. The account name is looked up automatically from the account number. |
+| **Credit** | Agrees to share their credit history, then picks a country, credit bureau and report type. The SDK pulls the report. |
+| **Recova** | Sets up a direct debit mandate on their bank account and authorizes it with a small token transfer. |
+
+Income, Credit and Recova are switched on in the widget configuration, not through the session's `services`. For full details of each module, see the native SDK guides for [Android](https://github.com/creditcliq/approval_android#modules--document-selection) and [iOS](https://github.com/creditcliq/approval_ios#modules--document-selection).
 
 ---
 

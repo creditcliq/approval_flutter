@@ -13,10 +13,10 @@ Flutter plugin bridging to the native CreditChek Approval iOS SDK.
   s.license          = { :file => '../LICENSE' }
   s.author           = { 'CreditChek' => 'support@creditchek.africa' }
   s.source           = { :path => '.' }
-  s.source_files     = 'Classes/**/*'
+  s.source_files     = 'approval_flutter/Sources/approval_flutter/**/*.swift'
   s.dependency 'Flutter'
   # s.dependency 'approval_ios'
-  s.vendored_frameworks = 'Frameworks/approval_ios.xcframework'
+  s.vendored_frameworks = 'approval_flutter/Frameworks/approval_ios.xcframework'
   s.platform         = :ios, '15.0'
 
   s.frameworks = 'UIKit', 'AVFoundation', 'Vision', 'CoreML', 'Combine', 'SwiftUI'
